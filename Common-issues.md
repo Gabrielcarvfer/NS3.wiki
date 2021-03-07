@@ -22,3 +22,17 @@ CLion has not fixed this issue yet, and probably won't.
 You can workaround this by opening the terminal tab at the bottom of clion and running the program from there.
 https://youtrack.jetbrains.com/issue/CPP-3379
 
+### 5. While using Microsoft tools, things end up in the wrong place even though `CMAKE_LIBRARY_OUTPUT_DIRECTORY`, `CMAKE_RUNTIME_OUTPUT_DIRECTORY` and `CMAKE_HEADER_OUTPUT_DIRECTORY` are properly configured
+
+MSFT tools are "special" and need some reassurance you really mean what you already explicitly configured.
+
+```if(MSVC)
+#Is that so hard not to break people's CI, MSFT?
+#Why would you output the targets to a Debug/Release subfolder? Why?
+foreach( OUTPUTCONFIG ${CMAKE_CONFIGURATION_TYPES} )
+    string( TOUPPER ${OUTPUTCONFIG} OUTPUTCONFIG )
+    set( CMAKE_RUNTIME_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_RUNTIME_OUTPUT_DIRECTORY} )
+    set( CMAKE_LIBRARY_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} )
+    set( CMAKE_ARCHIVE_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY} )
+endforeach( OUTPUTCONFIG CMAKE_CONFIGURATION_TYPES )
+endif()```
