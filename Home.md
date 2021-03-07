@@ -1,3 +1,5 @@
+# Common Issues
+
 ### 1. Running `waf` fails when built with CMake
 
 CMake completely replaces `waf`, so don't use `waf`. You can navigate to the binaries in the build/bin directory and execute them directly. Make sure to include build/lib (for Linux/Mac *.so/*.dylib) and build/bin (for Windows *.dll's) in your PATH. 
