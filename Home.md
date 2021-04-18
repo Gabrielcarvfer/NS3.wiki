@@ -19,7 +19,8 @@ https://github.com/microsoft/WSL/issues/830
 
 Known issue and they won't fix it either. It is due to an additional ABI tag that their parser doesn't decode (because it isn't part of the standard...)
 
-The nuclear option is `find /lib /usr/lib /usr/libexec -name '*.so' | xargs strip --remove-section=.note.ABI-tag`
+The nuclear option is `find /lib /usr/lib /usr/libexec -name 'libQt5Core.so' | xargs strip --remove-section=.note.ABI
+-tag`
 
 More info on: https://github.com/Microsoft/WSL/issues/3023
 
