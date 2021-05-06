@@ -24,7 +24,7 @@ The nuclear option is `find /lib /usr/lib /usr/libexec -name 'libQt5Core.so' | x
 
 More info on: https://github.com/Microsoft/WSL/issues/3023
 
-### 5.  Can't use `set(INT64X64 "128")` on Windows
+### 5.  Can't use `set(INT64X64 "INT128")` on Windows
 
 MSVC doesn't support 128 bit soft operations, which is weird since they support 128 bit numbers... 
 Clang does support, but didn't expose them https://reviews.llvm.org/D41813
