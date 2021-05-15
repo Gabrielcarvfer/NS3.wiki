@@ -49,3 +49,8 @@ foreach( OUTPUTCONFIG ${CMAKE_CONFIGURATION_TYPES} )
     set( CMAKE_ARCHIVE_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY} )
 endforeach( OUTPUTCONFIG CMAKE_CONFIGURATION_TYPES )
 endif()```
+
+
+### 7. Compilation crashes when NS3_LINK_TIME_OPTIMIZATIONS is enabled
+
+LTO support depends on compiler, and only a few work correctly. It worked locally on Ubuntu 20.04 and MSYS2/MinGW GCC 10.3.0, but failed on the MinGW CI (theoretically has the same exact compiler).
