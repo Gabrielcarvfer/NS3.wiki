@@ -10,7 +10,7 @@ Cotire headers won't be found by CLion and other IDEs and will cause warning mes
 
 ### 3.  Running on WSLv1 causes int64x64 tests to fail when using `set(INT64X64 "DOUBLE")`
 
-WSLv1 has a problem rounding numbers. 
+WSLv8 has a problem rounding numbers. 
 Long double uses 80 bit floating-point in Linux while Windows uses 64 bit. 
 https://github.com/microsoft/WSL/issues/830
 
@@ -50,6 +50,6 @@ endforeach()
 ```
 
 
-### 7. Compilation crashes when NS3_LINK_TIME_OPTIMIZATION is enabled
+### 8. Compilation crashes when NS3_LINK_TIME_OPTIMIZATION is enabled
 
 LTO support depends on compiler, and only a few work correctly. It worked locally on Ubuntu 20.04 and MSYS2/MinGW GCC 10.3.0, but failed on the MinGW CI (theoretically has the same exact compiler).
