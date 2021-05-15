@@ -1,5 +1,4 @@
-# Common Issues
-
+# Common Issue
 ### 1. Running `waf` fails when built with CMake
 
 CMake completely replaces `waf`, so don't use `waf`. You can navigate to the binaries in the build/bin directory and execute them directly. Make sure to include build/lib (for Linux/Mac *.so/*.dylib) and build/bin (for Windows *.dll's) in your PATH. 
@@ -51,6 +50,6 @@ endforeach()
 ```
 
 
-### 7. Compilation crashes when NS3_LINK_TIME_OPTIMIZATIONS is enabled
+### 7. Compilation crashes when NS3_LINK_TIME_OPTIMIZATION is enabled
 
 LTO support depends on compiler, and only a few work correctly. It worked locally on Ubuntu 20.04 and MSYS2/MinGW GCC 10.3.0, but failed on the MinGW CI (theoretically has the same exact compiler).
